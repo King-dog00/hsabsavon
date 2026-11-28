@@ -30,14 +30,14 @@ jobs:
       - name: Prebuild Android project
         run: npx expo prebuild --platform android --no-install
 
-      - name: Build Debug APK
+      - name: Build Release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: hsabsavon-app
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: hsabsavon-release
+          path: android/app/build/outputs/apk/release/app-release.apk
